@@ -46,6 +46,7 @@ const ShopsPage = () => {
   const [appliedFilters, setAppliedFilters] = useState(EMPTY_FILTERS)
   const [modalOpen, setModalOpen] = useState(false)
   const [editingShop, setEditingShop] = useState(null)
+  const [saveWarning, setSaveWarning] = useState(null)
   const [form] = Form.useForm()
 
   const shopsQuery = useQuery({
@@ -59,8 +60,11 @@ const ShopsPage = () => {
 
   const saveMutation = useMutation({
     mutationFn: (values) => editingShop ? updateShop({ id: editingShop.id, ...values }) : createShop(values),
-    onSuccess: () => {
+    retry: false,
+    onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: ['shops'] })
+      message.success(response.message || 'Đã lưu cửa hàng.')
+      setSaveWarning(response.warning ?? null)
       setModalOpen(false)
       form.resetFields()
     },
@@ -81,11 +85,15 @@ const ShopsPage = () => {
 
   const totalRevenue = shops.reduce((total, shop) => total + Number(shop.total_cod || 0), 0)
   const openCreate = () => {
+    saveMutation.reset()
+    setSaveWarning(null)
     setEditingShop(null)
     form.resetFields()
     setModalOpen(true)
   }
   const openEdit = (shop) => {
+    saveMutation.reset()
+    setSaveWarning(null)
     setEditingShop(shop)
     form.setFieldsValue({ care_cycle_days: shop.care_cycle_days })
     setModalOpen(true)
@@ -214,7 +222,8 @@ const ShopsPage = () => {
     <main className="shops-page">
       <Card className="shops-card" title="Quản lý cửa hàng" extra={canCreateShop ? <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Thêm cửa hàng</Button> : null}>
         {shopsQuery.error && <Alert className="shops-alert" type="error" showIcon message="Không thể tải danh sách cửa hàng" description={getApiErrorMessage(shopsQuery.error)} />}
-        {(saveMutation.error || deleteMutation.error || syncMutation.error) && <Alert className="shops-alert" type="error" showIcon message="Thao tác không thành công" description={getApiErrorMessage(saveMutation.error || deleteMutation.error || syncMutation.error)} closable />}
+        {saveWarning && <Alert className="shops-alert" type="warning" showIcon message={saveWarning} closable onClose={() => setSaveWarning(null)} />}
+        {(deleteMutation.error || syncMutation.error) && <Alert className="shops-alert" type="error" showIcon message="Thao tác không thành công" description={getApiErrorMessage(deleteMutation.error || syncMutation.error)} closable />}
         <div className="shops-filters">
           <div className="shops-field"><label>Tìm kiếm</label><Input placeholder="Tìm kiếm cửa hàng" value={draftFilters.search} onChange={(event) => setDraftFilters((current) => ({ ...current, search: event.target.value }))} /></div>
           <div className="shops-field shops-field--date"><label>Thời gian</label><DatePicker.RangePicker value={draftFilters.dates} format="DD/MM/YYYY" onChange={(dates) => setDraftFilters((current) => ({ ...current, dates }))} /></div>
@@ -231,9 +240,11 @@ const ShopsPage = () => {
         <small>Để trống và lưu để bỏ tên gợi nhớ.</small>
       </Modal>
     </Card>
-      <Modal className="shops-modal" title={editingShop ? 'Cập nhật cửa hàng' : 'Thêm cửa hàng'} open={modalOpen} okText={editingShop ? 'Cập nhật' : 'Đồng ý'} cancelText="Hủy" confirmLoading={saveMutation.isPending} onCancel={() => setModalOpen(false)} onOk={() => form.submit()}>
-        <Form form={form} layout="vertical" onFinish={(values) => saveMutation.mutate(values)}>
-          {!editingShop && <Form.Item name="api_key" label="API key" rules={[{ required: true, message: 'Vui lòng nhập API key.' }]}><Input.Password placeholder="Nhập API key..." /></Form.Item>}
+      <Modal className="shops-modal" title={editingShop ? 'Cập nhật cửa hàng' : 'Thêm cửa hàng'} open={modalOpen} okText={editingShop ? 'Cập nhật' : 'Đồng ý'} cancelText="Hủy" confirmLoading={saveMutation.isPending} closable={!saveMutation.isPending} mask={{ closable: !saveMutation.isPending }} keyboard={!saveMutation.isPending} cancelButtonProps={{ disabled: saveMutation.isPending }} onCancel={() => !saveMutation.isPending && setModalOpen(false)} onOk={() => !saveMutation.isPending && form.submit()}>
+        {saveMutation.isError && <Alert className="shops-alert" role="alert" type="error" showIcon message="Không lưu được cửa hàng" description={getApiErrorMessage(saveMutation.error)} />}
+        {saveMutation.isPending && <p role="status">Đang kiểm tra kết nối và lưu cửa hàng, vui lòng chờ…</p>}
+        <Form form={form} layout="vertical" disabled={saveMutation.isPending} onFinish={(values) => !saveMutation.isPending && saveMutation.mutate(values)}>
+          {!editingShop && <Form.Item name="api_key" label="API key" rules={[{ required: true, whitespace: true, message: 'Vui lòng nhập API key.' }]}><Input.Password placeholder="Nhập API key..." /></Form.Item>}
           <Form.Item name="care_cycle_days" label="Chu kỳ chăm sóc (ngày)" initialValue={5} rules={[{ required: true, message: 'Vui lòng nhập chu kỳ.' }]}><InputNumber min={0} precision={0} style={{ width: '100%' }} /></Form.Item>
         </Form>
       </Modal>

@@ -13,9 +13,12 @@ use App\Models\Shop;
 use App\Services\ShopAccessService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Routing\Controllers\Middleware;
 
 class ShopController extends Controller implements HasMiddleware
@@ -128,49 +131,89 @@ class ShopController extends Controller implements HasMiddleware
 
     public function store(Request $request)
     {
+        $inputs = $request->validate([
+            'api_key' => ['required', 'string', 'max:500'],
+            'care_cycle_days' => ['nullable', 'integer', 'min:0'],
+        ]);
+        $inputs['api_key'] = trim($inputs['api_key']);
+        abort_if($inputs['api_key'] === '', 422, 'Vui lòng nhập API key.');
+        abort_if(! is_string($this->apiUrl) || trim($this->apiUrl) === '', 503,
+            'Chưa cấu hình kết nối Pancake. Vui lòng liên hệ quản trị viên.');
+
         try {
-            $validated = $request->validate([
-                'api_key' => ['required', 'string', 'max:500'],
-                'care_cycle_days' => ['nullable', 'integer', 'min:0'],
+            $http = Http::connectTimeout(5)->timeout(15)->get(rtrim($this->apiUrl, '/').'/shops', [
+                'api_key' => $inputs['api_key'],
             ]);
-            $inputs = $validated;
-            $response = Http::get($this->apiUrl . "shops?api_key={$inputs['api_key']}")->json();
-            if (!empty($response["shops"])) {
-                $shops = $response["shops"];
-                // $apiShopIds = array_column($shops, 'id');
-                // $existingShopIds = Shop::whereIn('pancake_shop_id', $apiShopIds)
-                //                         ->pluck('pancake_shop_id')
-                //                         ->toArray();
-                foreach ($shops as $shop_item) {
-                    $shop = Shop::where("pancake_shop_id", $shop_item["id"])->first();
-                    if (!$shop) {
-                        $shop = Shop::create([
-                            "avatar_url"        => $shop_item["avatar_url"],
-                            "pancake_shop_id"   => $shop_item["id"],
-                            "name"              => $shop_item["name"],
-                            "api_key"           => $inputs["api_key"],
-                            "care_cycle_days"   => $inputs["care_cycle_days"] ?? 5,
-                            "pancake_full_data" => $shop_item,
-                            "created_at"        => now(),
-                            "updated_at"        => now()
-                        ]);
-                    }
-                    $this->getEmployee($shop);
-                    $this->getCustomer($shop);
-                    $this->getOrder($shop);
-                    $this->getProduct($shop);
-                }
-            }
-            return response()->json([
-                "success" => true,
-                "message" => "Lấy dữ liệu thành công"
-            ]);
-        } catch (\Throwable $th) {
-            return response()->json([
-                "success" => false,
-                "message" => $th->getMessage()
-            ]);
+        } catch (ConnectionException) {
+            return response()->json(['success' => false,
+                'message' => 'Không kết nối được Pancake hoặc đã hết thời gian chờ. Vui lòng thử lại.'], 504);
         }
+        if (in_array($http->status(), [401, 403], true)) {
+            return response()->json(['success' => false,
+                'message' => 'Pancake từ chối API key. Vui lòng kiểm tra API key và quyền truy cập cửa hàng.'], 422);
+        }
+        $body = $http->json();
+        if (! $http->successful() || ! is_array($body) || ($body['success'] ?? null) === false) {
+            return response()->json(['success' => false,
+                'message' => 'Không lấy được cửa hàng từ Pancake. Vui lòng kiểm tra API key hoặc thử lại sau.'], 502);
+        }
+        $validator = Validator::make($body, [
+            'shops' => ['required', 'array', 'list'],
+            'shops.*' => ['required', 'array'],
+            'shops.*.id' => ['required', function ($attribute, $value, $fail) {
+                if (! is_int($value) && ! is_string($value)) {
+                    $fail('ID cửa hàng không hợp lệ.');
+                }
+            }, 'max:255'],
+            'shops.*.name' => ['required', 'string', 'max:255'],
+            'shops.*.avatar_url' => ['nullable', 'string', 'max:500'],
+        ]);
+        if (($body['shops'] ?? null) === []) {
+            return response()->json(['success' => false,
+                'message' => 'Không tìm thấy cửa hàng với API key này. Vui lòng kiểm tra API key và quyền truy cập cửa hàng.'], 422);
+        }
+        if ($validator->fails()) {
+            return response()->json(['success' => false,
+                'message' => 'Dữ liệu cửa hàng Pancake trả về không hợp lệ. Vui lòng thử lại sau.'], 502);
+        }
+
+        try {
+            $shops = DB::transaction(function () use ($body, $inputs) {
+                return collect($body['shops'])->unique('id')->map(function ($item) use ($inputs) {
+                    return Shop::firstOrCreate(['pancake_shop_id' => $item['id']], [
+                        'avatar_url' => $item['avatar_url'] ?? null,
+                        'name' => $item['name'],
+                        'api_key' => $inputs['api_key'],
+                        'care_cycle_days' => $inputs['care_cycle_days'] ?? 5,
+                        'pancake_full_data' => $item,
+                    ]);
+                });
+            });
+        } catch (\Throwable) {
+            return response()->json(['success' => false,
+                'message' => 'Không lưu được cửa hàng. Vui lòng thử lại hoặc liên hệ quản trị viên.'], 500);
+        }
+
+        $created = $shops->filter(fn ($shop) => $shop->wasRecentlyCreated)->count();
+        $existing = $shops->count() - $created;
+        $syncFailed = false;
+        foreach ($shops as $shop) {
+            try {
+                $this->getEmployee($shop);
+                $this->getCustomer($shop);
+                $this->getOrder($shop);
+                $this->getProduct($shop);
+            } catch (\Throwable) {
+                // The shop is already committed; a sync failure must not masquerade as a failed save.
+                $syncFailed = true;
+            }
+        }
+        $message = $created > 0 ? "Đã thêm {$created} cửa hàng. Có {$existing} cửa hàng đã tồn tại."
+            : "{$existing} cửa hàng đã tồn tại, không thêm cửa hàng mới.";
+
+        return response()->json(['success' => true, 'message' => $message,
+            'warning' => $syncFailed ? 'Cửa hàng đã được lưu nhưng chưa hoàn tất đồng bộ dữ liệu. Vui lòng dùng chức năng Đồng bộ để kiểm tra lại.' : null,
+            'data' => ['created_count' => $created, 'existing_count' => $existing]]);
     }
 
     public function update(Request $request, Shop $shop)
