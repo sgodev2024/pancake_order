@@ -116,6 +116,7 @@ export const MENU_ITEMS = [
     icon: BarChartOutlined,
     reportAccess: true,
     children: [
+      { key: ROUTES.REPORTS_V2, label: 'Báo cáo v2', path: ROUTES.REPORTS_V2, reportAccess: true },
       {
         key: ROUTES.REVENUE,
         label: 'Doanh thu/nhân viên',

@@ -82,6 +82,7 @@ export const router = createBrowserRouter([
           {
             element: <ReportsRoute />,
             children: [
+              { path: ROUTES.REPORTS_V2, element: <LazyRoute Page={lazy(() => import('../pages/ReportsV2/ReportsV2Page.jsx'))} /> },
               {
                 element: <LazyRoute Page={lazy(loadReportsLayout)} />,
                 children: [

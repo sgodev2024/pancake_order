@@ -54,6 +54,7 @@ Route::get('/v1/settings/{code}', [SettingController::class, 'show']);
 Route::get('/v1/website-maintenance', [\App\Http\Controllers\Api\WebsiteMaintenanceController::class, 'show']);
 // --- Nhóm các Route Private (Yêu cầu Passport Token) ---
 Route::middleware(['auth:api', \App\Http\Middleware\EnsureStaffAccountActive::class, \App\Http\Middleware\WebsiteMaintenanceMiddleware::class])->prefix('v1')->group(function () {
+    Route::get('reports-v2', [\App\Http\Controllers\Api\ReportsV2Controller::class, 'index']);
     Route::put('website-maintenance', [\App\Http\Controllers\Api\WebsiteMaintenanceController::class, 'update']);
     Route::get('care-notifications', [\App\Http\Controllers\Api\CareNotificationController::class, 'index']);
     Route::post('care-notifications/read-all', [\App\Http\Controllers\Api\CareNotificationController::class, 'readAll']);

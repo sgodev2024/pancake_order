@@ -29,6 +29,7 @@ export const ROUTES = Object.freeze({
   LOYALTY_REPORT: '/bao-cao-loyalty',
   ORDER_REPORT: '/bao-cao-don-hang',
   CUSTOMER_REPORT: '/bao-cao-khach-hang',
+  REPORTS_V2: '/bao-cao-v2',
   REVENUE: '/doanh-thu',
   GENERAL_SETTINGS: '/cai-dat-chung',
   ROLES: '/phan-quyen',
