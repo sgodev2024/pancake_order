@@ -121,7 +121,9 @@ class ReportsV2Test extends TestCase
         $this->getJson('/api/v1/reports-v2?from=2026-11-01&to=2026-11-30&shop_id=1&origin=pancake')
             ->assertOk()->assertJsonPath('buyer_metrics.total',2)
             ->assertJsonPath('buyer_metrics.new',1)->assertJsonPath('buyer_metrics.returning',1)
-            ->assertJsonPath('buyer_metrics.unlinked_delivered_orders',2);
+            ->assertJsonPath('buyer_metrics.unlinked_delivered_orders',2)
+            ->assertJsonPath('buyer_metrics.new_revenue',100000)
+            ->assertJsonPath('buyer_metrics.returning_revenue',100000);
     }
 
     public function test_staff_mapping_and_geography_keep_missing_and_ambiguous_sources_visible(): void
@@ -141,6 +143,8 @@ class ReportsV2Test extends TestCase
         $staff = collect($response->json('staff'))->keyBy('id');
         $this->assertEquals(100000,$staff[10]['revenue']);
         $this->assertEquals(1,$staff[11]['orders']);
+        $this->assertEquals(100000,$staff[11]['sales']);
+        $this->assertEquals(0,$staff[11]['revenue']);
         $this->assertEquals(1,$response->json('staff_unlinked_orders'));
         $this->assertEquals('Hà Nội', collect($response->json('regions'))->firstWhere('id',1)['label']);
     }

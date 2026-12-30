@@ -1,0 +1,449 @@
+{
+  "reports": {
+    "Online": [
+      [
+        "Doanh số",
+        "report-doanh-so-tong-quat",
+        "STT|Sale|Doanh số upsale|Doanh số bán gốc|Số lead|Số đơn|Số sản phẩm|Đơn hoàn|Tổng doanh số|Giá trị đơn|Tỷ lệ chốt đơn|Sản phẩm / đơn|Tỷ lệ hoàn|Doanh thu/Lead|Chiết khấu|Phí ship thu khách|VAT|Đặt cọc|Tiền thu khách|Tổng hỗ trợ sàn|Tổng phí sàn|Tiền shop nhận|Tiền shop nhận trước CK|Giá vốn|Lợi nhuận|Tiền quà tặng|Doanh số tổng: Số đơn|Doanh số tổng: Số sp|Doanh số tổng: Doanh số|Doanh số tổng: Giá trị TB đơn|Doanh số xác nhận: Số đơn|Doanh số xác nhận: Số sp|Doanh số xác nhận: Doanh số|Doanh số xác nhận: Giá trị TB đơn|Doanh số tạm tính: Số đơn|Doanh số tạm tính: Số sp|Doanh số tạm tính: Doanh số|Doanh số tạm tính: Giá trị TB đơn",
+        "Chờ giao|Hủy vận đơn|Đang giao|Đã giao|Đã thanh toán|Đã hoàn"
+      ],
+      [
+        "Doanh số theo giao vận",
+        "report-doanh-so-theo-giao-van",
+        "STT|Tên marketing|Đơn chốt|Xác nhận giao hàng|Hủy vận đơn|Chuyển ĐVGH|Đã hoàn|Đang hoàn|Đã giao hàng|Đã thanh toán|Giao thành công|% Đã hoàn|% Hủy|% XNGH|% Giao thành công|Contact|Tỷ lệ chốt|Số sản phẩm|Giá trị đơn|% Doanh số đã hoàn|% Doanh số hủy|% Đang hoàn"
+      ],
+      [
+        "Lead theo tác nghiệp (Marketing)",
+        "report-cong-viec-mkt",
+        "STT|Nhân sự|Tổng lead|Tổng lead chưa tác nghiệp|Tổng doanh số|Tổng chốt đơn|Tỷ lệ chốt đơn"
+      ],
+      [
+        "Tổng hợp bán hàng",
+        "report-tong-hop-ban-hang",
+        "STT|Tài khoản|Contact nhận mới|Contact nhận trước đó|Tổng hợp"
+      ],
+      [
+        "Thao tác nhập số",
+        "report-thao-tac-nhap-so",
+        "STT|Tên|Nguồn tự động|Sàn TMĐT|Nhập thủ công|Khách cũ|Import|Facebook|Ladipage & Web|Shopee|TikTok Shop|Khách cũ|Số chăm sóc"
+      ],
+      [
+        "Theo xu hướng",
+        "report-view-xu-huong",
+        "Thời gian|Giá trị",
+        "",
+        "trend"
+      ],
+      [
+        "Phản hồi tác nghiệp",
+        "report-thoi-gian-phan-hoi-trung-binh",
+        "STT|Nhân sự|Số lead|Số contact chốt đơn|Trung bình phút phản hồi tác nghiệp|Trung bình phút phản hồi cuộc gọi|Tỷ lệ chốt đơn"
+      ],
+      [
+        "Phí sàn TMĐT",
+        "bao-cao-phi-san",
+        "STT|Loại sàn|Mã đơn hàng|Tên khách hàng|Số điện thoại|Trạng thái giao hàng|Doanh thu|Chiết khấu sản phẩm|Phí voucher của shop|Doanh thu sau CK|Phí hoa hồng sàn|Phí thanh toán|Phí hoa hồng affiliate|Phí dịch vụ|Phí dịch vụ PiShip|Phí dịch vụ hiển thị|Phí tiếp cận lợi ích độc quyền|Phí dịch vụ Voucher Xtra|Phí xử lý đơn hàng|Tổng phí|Tiền thu về|Thao tác"
+      ],
+      [
+        "Phong thần bảng",
+        "report-phong-than-bang",
+        "STT|Tên|Số Contact|Số Đơn Chốt|Tỷ lệ chốt|Doanh số"
+      ],
+      [
+        "BXH marketing",
+        "report-bang-xep-hang-mkt",
+        "STT|MKT|Khách hàng mới: Contact|Khách hàng mới: Chốt đơn|Khách hàng mới: % chốt|Khách hàng mới: Doanh số tổng|Khách hàng cũ: Contact|Khách hàng cũ: Chốt đơn|Khách hàng cũ: % chốt|Khách hàng cũ: Doanh số tổng|Tổng chung: Doanh số tổng|Tổng chung: CK|Tổng chung: COD thu của khách|Tổng chung: Phí COD dịch vụ|Tổng chung: Doanh số thực tế"
+      ],
+      [
+        "BXH sale",
+        "report-bang-xep-hang-sale",
+        "STT|Sale|Khách hàng mới: Contact|Khách hàng mới: Chốt đơn|Khách hàng mới: % chốt|Khách hàng mới: Doanh số tổng|Khách hàng cũ: Contact|Khách hàng cũ: Chốt đơn|Khách hàng cũ: % chốt|Khách hàng cũ: Doanh số tổng|Tổng chung: Doanh số tổng|Tổng chung: CK|Tổng chung: COD thu của khách|Tổng chung: Phí COD dịch vụ|Tổng chung: Doanh số thực tế|Doanh số upsale: Khách mới|Doanh số upsale: Khách cũ|Doanh số upsale: Tổng"
+      ],
+      [
+        "Khách hàng",
+        "report-theo-khach-hang",
+        "STT|Khách hàng|Số lần mua|Số đơn|Doanh số"
+      ],
+      [
+        "Nhãn khách hàng",
+        "report-nhan-khachhang",
+        "STT|Nhãn khách hàng|Số contact|Số đơn|Doanh số"
+      ],
+      [
+        "Khách hàng cũ-mới",
+        "report-khach-hang-cu-moi",
+        "STT|Tên|Số đơn chốt|Doanh số|Số khách hàng|Khách hàng mới|Tỷ lệ KH mới|Doanh số KH mới|Doanh số TB KH mới|Khách hàng cũ|Tỷ lệ KH cũ|Doanh số KH cũ|Doanh số TB KH cũ"
+      ],
+      [
+        "Khách hàng quay lại",
+        "report-solieu-khachhang-quaylai",
+        "STT|Tên|Khách đã mua|Khách quay lại|Tỷ lệ quay lại|Doanh số"
+      ],
+      [
+        "Khách hàng mua đến hiện tại",
+        "report-solieu-khachhang-hientai",
+        "STT|Tên|Khách đã mua|Số đơn|Doanh số lũy kế"
+      ],
+      [
+        "Trạng thái khách hàng",
+        "report-trang-thai-khachhang",
+        "STT|Sale|Trạng thái khách hàng|Số lead|Doanh số"
+      ],
+      [
+        "Tỷ lệ chốt đơn sản phẩm",
+        "report-tyle-chotdon-sanpham",
+        "STT|Tên sản phẩm|Số lead|Số đơn chốt|Tỷ lệ chốt đơn|Doanh số"
+      ],
+      [
+        "Số ngày chưa bán được hàng",
+        "report-thongke-songay-chuabanduoc-sanpham",
+        "STT|Mã sản phẩm|Tên sản phẩm|Ngày bán gần nhất|Số ngày chưa bán"
+      ],
+      [
+        "Báo cáo combo",
+        "report-combo",
+        "STT|Tên combo|Số đơn chốt|Số combo bán|Doanh số"
+      ],
+      [
+        "Báo cáo combo sản phẩm",
+        "report-combo-san-pham",
+        "STT|Tên combo|Tên sản phẩm|Số combo bán|Số sản phẩm|Doanh số"
+      ],
+      [
+        "Lead sale",
+        "report-cong-viec-sale",
+        "STT|Nhân sự|Tổng lead|Tổng lead chưa tác nghiệp|Tổng doanh số|Tổng chốt đơn|Tỷ lệ chốt đơn"
+      ],
+      [
+        "Tối ưu sale",
+        "report-toi-uu-sale",
+        "STT|Nhân sự|Nhận lead|Số lead|Số lead chưa tác nghiệp|Số đơn|Số sản phẩm|Tổng doanh số|Doanh số/Lead|Giá trị đơn|Tỷ lệ chốt đơn|Số sản phẩm/đơn|Lead được chia: Tổng|Lead được chia: Trùng|Lead được chia: Không trùng|Lead được chia: Tỷ lệ chốt|Lead được chia: Tổng doanh số|Lead kho số: Chốt|Cuộc gọi nghe máy/Cuộc gọi ra|Thời gian gọi ra|Thời gian gọi TB|Số chốt đơn/Cuộc gọi ra bắt máy"
+      ],
+      [
+        "Báo cáo sale",
+        "report-sale-theo-nguon-landing",
+        "STT|Tên|Tổng cộng: Số contact|Tổng cộng: Số đơn chốt|Tổng cộng: Số đơn hoàn|Tổng cộng: TL chốt đơn|Tổng cộng: TL hoàn|Tổng cộng: Doanh số"
+      ]
+    ],
+    "Nâng cao": [
+      [
+        "Chuỗi cửa hàng",
+        "report-tong-the-cua-hang",
+        "",
+        "Doanh thu|Lợi nhuận gộp|Chiết khấu|Khách hàng|Đơn hàng|Lịch hẹn|Tồn kho"
+      ],
+      [
+        "Kênh bán hàng",
+        "report-tong-the-theo-kenh-ban-hang",
+        "STT|Tên kênh bán hàng|Tổng doanh thu|Doanh số online|Doanh thu cửa hàng|Giá vốn|Lợi nhuận gộp|Contact khách|Lịch hẹn khách|Đơn chốt online|Đơn chốt cửa hàng|Khách hàng online|Khách hàng cửa hàng|Khách hàng tổng|Khách hàng lịch hẹn|Chiết khấu|Chiết khấu cửa hàng|Chiết khấu tổng|Giá trị TB đơn",
+        "Tổng doanh thu|Doanh thu online|Doanh thu cửa hàng|Tổng giá vốn|Lợi nhuận gộp|Chiết khấu tổng|Chiết khấu online|Chiết khấu cửa hàng|Tổng contact|Khách hàng tổng|Khách hàng online|Khách hàng cửa hàng|Khách có lịch hẹn|Đơn hàng online|Đơn cửa hàng"
+      ]
+    ],
+    "Cửa hàng": [
+      [
+        "Doanh số chi nhánh",
+        "daily",
+        "STT|Ngày thanh toán|Số đơn hàng|Số giờ chơi|Doanh số (5)|Đơn hàng tiền nợ (6)|Tổng nợ đã trả (7)|Đơn hàng còn nợ (8)|Tiền cọc (9)|Tiền đã thanh toán (10)|Tổng thu (11)|Tổng chi (12)|Bank nhận|Tiền mặt thu thực tế",
+        "Tổng số đơn hàng|Tổng khoản chi|Tổng khoản thu"
+      ],
+      [
+        "Doanh số tổng",
+        "chi-nhanh",
+        "STT|Tên chi nhánh|Số đơn hàng|Số giờ chơi|Doanh số (5)|Đơn hàng tiền nợ (6)|Tổng nợ đã trả (7)|Đơn hàng còn nợ (8)|Tiền cọc (9)|Tiền đã thanh toán (10)|Tổng thu (11)|Tổng chi (12)|Bank nhận|Tiền mặt thu thực tế"
+      ],
+      [
+        "Doanh số theo khung giờ",
+        "report-doanhthu-theo-khunggio",
+        "",
+        "",
+        "hour"
+      ],
+      [
+        "Doanh số theo sản phẩm / dịch vụ",
+        "product",
+        "STT|Tên|Số lượng|Đơn vị|Số giờ chơi|DS trước giảm giá|Trừ thẻ tiền|DS sau giảm giá|Thao tác"
+      ],
+      [
+        "Doanh số theo khách hàng",
+        "customers",
+        "STT|Khách hàng|Loại khách|Số đơn hàng|Số giờ chơi|Doanh số (6)|Đơn hàng tiền nợ (7)|Tổng nợ đã trả (8)|Đơn hàng còn nợ (9)|Tiền cọc (10)|Tiền đã thanh toán (11)"
+      ],
+      [
+        "Khách hàng sử dụng",
+        "customer-product-report",
+        "STT|Tên dịch vụ|Mã dịch vụ|Loại|Số lượng|Số giờ chơi|DS trước giảm giá|DS sau giảm giá|Thao tác"
+      ],
+      [
+        "Doanh số nguồn đặt lịch",
+        "report-doanhthu-theo-nguondatlich",
+        "STT|Nguồn đặt lịch|Số lịch hẹn|Số đơn hàng|Doanh số"
+      ],
+      [
+        "Chuyển đổi lịch hẹn - Doanh số",
+        "report-chuyendoi-lichhen-doanhthu",
+        "STT|Nhân viên|Số contact|Số lịch hẹn|Số lịch hẹn thành công|Số đơn đã thanh toán|Tỷ lệ chốt đơn|Tỷ lệ đặt lịch thành công trên số contact|Tỷ lệ đơn hàng trên lịch hẹn|Doanh số"
+      ],
+      [
+        "Theo nhãn",
+        "report-theo-nhan",
+        "Nhân sự|Tổng lead"
+      ],
+      [
+        "Tác nghiệp",
+        "report-tac-nghiep",
+        "Nhân sự|Tổng lead"
+      ]
+    ]
+  },
+  "ceoGroups": [
+    {
+      "name": "Bán hàng online",
+      "items": [
+        "Báo cáo tác nghiệp theo nhãn khách hàng",
+        "Báo cáo tương tác lead",
+        "Báo cáo doanh số theo nguồn dữ liệu",
+        "Báo cáo chuyển đổi đơn hàng",
+        "Báo cáo doanh thu theo sản phẩm",
+        "Báo cáo số contact theo nhãn",
+        "Báo cáo tổng quan (Số liệu chung)",
+        "Báo cáo chia lead",
+        "Báo cáo doanh số theo nhãn",
+        "Báo cáo xếp hạng marketing",
+        "Báo cáo số contact theo trạng thái",
+        "Báo cáo doanh số theo ngày",
+        "Báo cáo xếp hạng sale",
+        "Báo cáo giao vận",
+        "Báo cáo doanh số theo trạng thái"
+      ]
+    },
+    {
+      "name": "Công việc",
+      "items": [
+        "Báo cáo tổng đài",
+        "Báo cáo công việc (Coming soon!)",
+        "Báo cáo chấm công TOP user",
+        "Báo cáo chấm công tổng quan"
+      ]
+    },
+    {
+      "name": "Cửa hàng",
+      "items": [
+        "Báo cáo doanh thu theo chi nhánh",
+        "Báo cáo doanh thu theo thu ngân",
+        "Báo cáo doanh số theo sản phẩm",
+        "Báo cáo chân dung khách hàng",
+        "Dashboard thu ngân (Dashboard)",
+        "Báo cáo tỉ lệ lấp đầy",
+        "Thống kê số lượng khách hàng sử dụng sản phẩm",
+        "Báo cáo doanh thu cửa hàng",
+        "Khung giờ đặt lịch",
+        "Báo cáo combo (Dashboard)",
+        "Báo cáo sản phẩm theo số lượng bán",
+        "Báo cáo dịch vụ (Dashboard)"
+      ]
+    },
+    {
+      "name": "Khách hàng",
+      "items": [
+        "(TKKH) Giới tính",
+        "(TKKH) Địa chỉ",
+        "(TKKH) Cấp độ khách hàng",
+        "Báo cáo doanh thu theo khách hàng",
+        "Dashboard khách hàng (Dashboard)",
+        "(TKKH) Phân nhóm khách hàng"
+      ]
+    },
+    {
+      "name": "Kho",
+      "items": [
+        "Báo cáo sản phẩm (Dashboard)",
+        "Báo cáo kho hàng nhập xuất",
+        "Báo cáo nhập sản phẩm",
+        "Báo cáo xuất kho bởi nhân viên"
+      ]
+    },
+    {
+      "name": "Lịch hẹn",
+      "items": [
+        "(TKĐL) Trạng thái đặt lịch",
+        "Dashboard lịch hẹn (Dashboard)",
+        "(TKĐL) Nguồn đặt lịch"
+      ]
+    },
+    {
+      "name": "Nâng cao",
+      "items": [
+        "Biểu đồ doanh thu",
+        "Báo cáo tài chính (Dashboard)",
+        "Báo cáo doanh số (Dashboard)"
+      ]
+    },
+    {
+      "name": "Nhân sự",
+      "items": [
+        "Báo cáo doanh số nhân viên",
+        "Báo cáo chấm công (Coming soon!)",
+        "Báo cáo hoa hồng",
+        "Báo cáo chấm công tổng quát",
+        "Báo cáo nhân viên (Dashboard)",
+        "Báo cáo hoa hồng nhân viên"
+      ]
+    }
+  ],
+  "details": [
+    [
+      "report-phong-than-bang",
+      {
+        "section": "Bảng xếp hạng",
+        "name": "Phong thần bảng",
+        "title": "Phong thần bảng",
+        "columns": "STT|Tên|Số Contact|Số Đơn Chốt|Tỷ lệ chốt|Doanh số"
+      }
+    ],
+    [
+      "report-bang-xep-hang-mkt",
+      {
+        "section": "Bảng xếp hạng",
+        "name": "BXH marketing",
+        "title": "Báo cáo xếp hạng marketing",
+        "columns": "STT|MKT|Khách hàng mới: Contact|Khách hàng mới: Chốt đơn|Khách hàng mới: % chốt|Khách hàng mới: Doanh số tổng|Khách hàng cũ: Contact|Khách hàng cũ: Chốt đơn|Khách hàng cũ: % chốt|Khách hàng cũ: Doanh số tổng|Tổng chung: Doanh số tổng|Tổng chung: CK|Tổng chung: COD thu của khách|Tổng chung: Phí COD dịch vụ|Tổng chung: Doanh số thực tế"
+      }
+    ],
+    [
+      "report-bang-xep-hang-sale",
+      {
+        "section": "Bảng xếp hạng",
+        "name": "BXH sale",
+        "title": "Báo cáo xếp hạng sale",
+        "columns": "STT|Sale|Khách hàng mới: Contact|Khách hàng mới: Chốt đơn|Khách hàng mới: % chốt|Khách hàng mới: Doanh số tổng|Khách hàng cũ: Contact|Khách hàng cũ: Chốt đơn|Khách hàng cũ: % chốt|Khách hàng cũ: Doanh số tổng|Tổng chung: Doanh số tổng|Tổng chung: CK|Tổng chung: COD thu của khách|Tổng chung: Phí COD dịch vụ|Tổng chung: Doanh số thực tế|Doanh số upsale: Khách mới|Doanh số upsale: Khách cũ|Doanh số upsale: Tổng"
+      }
+    ],
+    [
+      "report-theo-khach-hang",
+      {
+        "section": "Khách hàng",
+        "name": "Khách hàng",
+        "title": "Báo cáo số lần mua",
+        "columns": "STT|Khách hàng|Số lần mua|Số đơn|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-nhan-khachhang",
+      {
+        "section": "Khách hàng",
+        "name": "Nhãn khách hàng",
+        "title": "Báo cáo nhãn khách hàng",
+        "columns": "STT|Nhãn khách hàng|Số contact|Số đơn|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-khach-hang-cu-moi",
+      {
+        "section": "Khách hàng",
+        "name": "Khách hàng cũ-mới",
+        "title": "Báo cáo khách hàng cũ mới",
+        "columns": "STT|Tên|Số đơn chốt|Doanh số|Số khách hàng|Khách hàng mới|Tỷ lệ KH mới|Doanh số KH mới|Doanh số TB KH mới|Khách hàng cũ|Tỷ lệ KH cũ|Doanh số KH cũ|Doanh số TB KH cũ"
+      }
+    ],
+    [
+      "report-solieu-khachhang-quaylai",
+      {
+        "section": "Khách hàng",
+        "name": "Khách hàng quay lại",
+        "title": "Báo cáo số liệu khách hàng quay trở lại",
+        "columns": "STT|Tên|Khách đã mua|Khách quay lại|Tỷ lệ quay lại|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-solieu-khachhang-hientai",
+      {
+        "section": "Khách hàng",
+        "name": "Khách hàng mua đến hiện tại",
+        "title": "Báo cáo khách hàng mua đến hiện tại",
+        "columns": "STT|Tên|Khách đã mua|Số đơn|Doanh số lũy kế",
+        "inferred": true
+      }
+    ],
+    [
+      "report-trang-thai-khachhang",
+      {
+        "section": "Khách hàng",
+        "name": "Trạng thái khách hàng",
+        "title": "Báo cáo trạng thái khách hàng",
+        "columns": "STT|Sale|Trạng thái khách hàng|Số lead|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-tyle-chotdon-sanpham",
+      {
+        "section": "Sản phẩm",
+        "name": "Tỷ lệ chốt đơn sản phẩm",
+        "title": "Báo cáo tỷ lệ chốt đơn sản phẩm",
+        "columns": "STT|Tên sản phẩm|Số lead|Số đơn chốt|Tỷ lệ chốt đơn|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-thongke-songay-chuabanduoc-sanpham",
+      {
+        "section": "Sản phẩm",
+        "name": "Số ngày chưa bán được hàng",
+        "title": "Báo cáo thống kê số ngày chưa bán được sản phẩm",
+        "columns": "STT|Mã sản phẩm|Tên sản phẩm|Ngày bán gần nhất|Số ngày chưa bán",
+        "inferred": true
+      }
+    ],
+    [
+      "report-combo",
+      {
+        "section": "Sản phẩm",
+        "name": "Báo cáo combo",
+        "title": "Báo cáo Combo",
+        "columns": "STT|Tên combo|Số đơn chốt|Số combo bán|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-combo-san-pham",
+      {
+        "section": "Sản phẩm",
+        "name": "Báo cáo combo sản phẩm",
+        "title": "Báo cáo combo sản phẩm",
+        "columns": "STT|Tên combo|Tên sản phẩm|Số combo bán|Số sản phẩm|Doanh số",
+        "inferred": true
+      }
+    ],
+    [
+      "report-cong-viec-sale",
+      {
+        "section": "Sale",
+        "name": "Lead sale",
+        "title": "Báo cáo tương tác lead theo tác nghiệp (Sale)",
+        "columns": "STT|Nhân sự|Tổng lead|Tổng lead chưa tác nghiệp|Tổng doanh số|Tổng chốt đơn|Tỷ lệ chốt đơn"
+      }
+    ],
+    [
+      "report-toi-uu-sale",
+      {
+        "section": "Sale",
+        "name": "Tối ưu sale",
+        "title": "Báo cáo tối ưu sales",
+        "columns": "STT|Nhân sự|Nhận lead|Số lead|Số lead chưa tác nghiệp|Số đơn|Số sản phẩm|Tổng doanh số|Doanh số/Lead|Giá trị đơn|Tỷ lệ chốt đơn|Số sản phẩm/đơn|Lead được chia: Tổng|Lead được chia: Trùng|Lead được chia: Không trùng|Lead được chia: Tỷ lệ chốt|Lead được chia: Tổng doanh số|Lead kho số: Chốt|Cuộc gọi nghe máy/Cuộc gọi ra|Thời gian gọi ra|Thời gian gọi TB|Số chốt đơn/Cuộc gọi ra bắt máy",
+        "inferred": true
+      }
+    ],
+    [
+      "report-sale-theo-nguon-landing",
+      {
+        "section": "Sale",
+        "name": "Báo cáo sale",
+        "title": "Báo cáo sale",
+        "columns": "STT|Tên|Tổng cộng: Số contact|Tổng cộng: Số đơn chốt|Tổng cộng: Số đơn hoàn|Tổng cộng: TL chốt đơn|Tổng cộng: TL hoàn|Tổng cộng: Doanh số"
+      }
+    ]
+  ]
+}

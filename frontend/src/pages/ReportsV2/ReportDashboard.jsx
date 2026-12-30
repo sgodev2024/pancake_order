@@ -66,7 +66,7 @@ function SummaryTable({ rows = [], customer = false }) {
   return <Table size="small" rowKey={row => row.label} columns={customer ? [{ ...reportColumns[0], title: 'Khách hàng' }, ...reportColumns.slice(1)] : reportColumns} dataSource={rows} pagination={{ pageSize: 5 }} scroll={{ x: 490 }} />
 }
 
-export default function ReportDashboard({ data, layout, onChoose }) {
+export default function ReportDashboard({ data, layout, onChoose, panels }) {
   const metrics = data.metrics || {}
   const buyers = data.buyer_metrics || {}
   const care = data.care || {}
@@ -92,6 +92,7 @@ export default function ReportDashboard({ data, layout, onChoose }) {
     orders: <Panel name="orders" title="Đơn hàng theo ngày"><DailyChart rows={data.days} field="orders" currency={false} /></Panel>,
     funnel: <Panel name="funnel" title="Chuyển đổi khách hàng"><Missing>Cần liên kết cơ hội, tác nghiệp và đơn hàng.</Missing></Panel>,
     status: <Panel name="status" title="Trạng thái đơn hàng"><Distribution rows={statuses} field="orders" currency={false} donut maxItems={statuses.length} /></Panel>,
+    statusRevenue: <Panel name="statusRevenue" title="Doanh thu theo trạng thái"><Distribution rows={statuses} donut maxItems={statuses.length} /><small>Doanh thu chỉ tính trạng thái Đã nhận và Đã thu tiền.</small></Panel>,
     interactions: <Panel name="interactions" title="Lượt chăm sóc hoàn tất theo ngày"><DailyChart rows={care.interaction_days} field="count" currency={false} /><small>Theo time_care và trạng thái đã chăm sóc.</small></Panel>,
     sales: <Panel name="sales" title="Doanh thu theo ngày"><DailyChart rows={data.days} /></Panel>,
     source: <Panel name="source" title="Doanh thu theo nguồn"><Distribution rows={data.sources} donut /></Panel>,
@@ -103,6 +104,7 @@ export default function ReportDashboard({ data, layout, onChoose }) {
     employees: <Panel name="employees" title="Lượt hoàn tất theo nhân viên CSKH"><Distribution rows={care.staff} field="count" currency={false} /><small>Người được phân công trên lịch đã hoàn tất trong kỳ.</small></Panel>,
     occupancy: <Panel name="occupancy" title="Báo cáo lấp đầy"><Missing>Cần dữ liệu chỗ đặt và công suất phục vụ.</Missing></Panel>,
     booking: <Panel name="booking" title="Lịch CSKH theo ngày"><DailyChart rows={care.days} field="count" currency={false} /><small>Kỳ báo cáo theo ngày hẹn chăm sóc.</small></Panel>,
+    bookingHours: <Panel name="bookingHours" title="Khung giờ đặt lịch"><Missing>Ngày hẹn CSKH hiện chưa ghi nhận giờ đặt lịch dịch vụ.</Missing></Panel>,
     products: <Panel name="products" title="Sản phẩm đã giao"><Distribution rows={data.products} field="quantity" currency={false} donut /></Panel>,
     services: <Panel name="services" title="Báo cáo dịch vụ"><Missing>Cần phân loại sản phẩm và dịch vụ.</Missing></Panel>,
     shops: <Panel name="shops" title="Doanh thu cửa hàng"><Distribution rows={data.shops} /></Panel>,
@@ -127,5 +129,5 @@ export default function ReportDashboard({ data, layout, onChoose }) {
     finance: ['finance','sales','shops','costs'],
   }
   if (layout === 'catalog') return <div className="rv2-catalog">{reportLayouts.filter(item => item.value !== 'catalog').map(item => <button key={item.value} onClick={() => onChoose(item.value)}><strong>{item.label}</strong><span>Xem báo cáo →</span></button>)}</div>
-  return <div className={`rv2-dashboard rv2-layout-${layout}`}>{(arrangements[layout] || arrangements.business).map(key => <div className={`rv2-slot rv2-slot-${key}`} key={key}>{cards[key]}</div>)}</div>
+  return <div className={`rv2-dashboard rv2-layout-${layout}`}>{(panels || arrangements[layout] || arrangements.business).map(key => <div className={`rv2-slot rv2-slot-${key}`} key={key}>{cards[key]}</div>)}</div>
 }

@@ -57,6 +57,8 @@ class ReportsV2DataService
                 'total' => $customerRows->count(),
                 'new' => $segments['new'],
                 'returning' => $segments['returning'],
+                'new_revenue' => (float) $customerRows->where('segment', 'new')->sum('revenue'),
+                'returning_revenue' => (float) $customerRows->where('segment', 'returning')->sum('revenue'),
                 'unlinked_delivered_orders' => $unlinked,
             ],
             'buyer_segments' => [
@@ -102,7 +104,9 @@ class ReportsV2DataService
         $resolved = (clone $orders)->select('orders.*')->selectRaw("$staffId AS resolved_staff_id");
         $rows = DB::query()->fromSub($resolved, 'staff_orders')->selectRaw('resolved_staff_id AS id, COUNT(*) AS orders,
             SUM(CASE WHEN status IN (3,16) THEN 1 ELSE 0 END) AS delivered,
-            SUM(CASE WHEN status IN (3,16) THEN COALESCE(cod,0)+COALESCE(prepaid_amount,0) ELSE 0 END) AS revenue')
+            SUM(CASE WHEN status IN (3,16) THEN COALESCE(cod,0)+COALESCE(prepaid_amount,0) ELSE 0 END) AS revenue,
+            SUM(COALESCE(cod,0)+COALESCE(prepaid_amount,0)) AS sales,
+            SUM(CASE WHEN status = 5 THEN 1 ELSE 0 END) AS returned')
             ->groupBy('resolved_staff_id')->orderByDesc('revenue')->get();
         $names = DB::table('users')->whereIn('id', $rows->pluck('id')->filter())->pluck('name', 'id');
         $rows->each(function ($row) use ($names) {

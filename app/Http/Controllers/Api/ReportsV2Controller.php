@@ -28,7 +28,7 @@ class ReportsV2Controller extends Controller
         $delivered = 'status IN (3,16)';
         $metrics = (clone $query)->selectRaw("COUNT(*) AS orders, COALESCE(SUM(CASE WHEN $delivered THEN 1 ELSE 0 END),0) AS delivered, COALESCE(SUM(CASE WHEN $delivered THEN $amount ELSE 0 END),0) AS revenue, COALESCE(SUM($amount),0) AS sales")->first();
         $group = function (string $expression) use ($query, $amount, $delivered) {
-            return (clone $query)->selectRaw("$expression AS label, COUNT(*) AS orders, SUM(CASE WHEN $delivered THEN 1 ELSE 0 END) AS delivered, SUM(CASE WHEN $delivered THEN $amount ELSE 0 END) AS revenue")
+            return (clone $query)->selectRaw("$expression AS label, COUNT(*) AS orders, SUM(CASE WHEN $delivered THEN 1 ELSE 0 END) AS delivered, SUM(CASE WHEN $delivered THEN $amount ELSE 0 END) AS revenue, SUM($amount) AS sales")
                 ->groupBy('label')->orderByDesc('revenue')->get();
         };
         $products = [];

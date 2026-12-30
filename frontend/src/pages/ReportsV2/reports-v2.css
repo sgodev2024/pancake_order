@@ -52,3 +52,5 @@
 .rv2-loading { min-height: 350px; display: grid; place-items: center; }
 @media(max-width:1200px) { .rv2-dashboard,.rv2-layout-business,.rv2-layout-ceo { grid-template-columns: repeat(2,minmax(0,1fr)); } .rv2-catalog { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) { .rv2-dashboard,.rv2-layout-business,.rv2-layout-ceo,.rv2-catalog { grid-template-columns: minmax(0,1fr); } .rv2-slot { grid-column: auto!important; grid-row: auto!important; } .rv2-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.rv2-full-catalog,.rv2-detail{display:grid;gap:16px}.rv2-full-catalog .rv2-catalog{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.rv2-detail h4{margin:0}.rv2-missing-cell{color:#8794a8;font-size:12px}.rv2-layout-detail .rv2-slot:only-child{grid-column:1/-1}.rv2-source-notes li{margin-bottom:10px;line-height:1.6}
