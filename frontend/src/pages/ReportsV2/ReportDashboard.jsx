@@ -1,3 +1,4 @@
+import { getOrderStatus } from '../../constants/order.js'
 import { reportLayouts } from './reportLayouts.js'
 import { Empty, Table } from 'antd'
 
@@ -17,12 +18,12 @@ function Missing({ children }) {
   return <div className="rv2-missing"><span>Chưa có dữ liệu nguồn</span><small>{children}</small></div>
 }
 
-function Distribution({ rows = [], field = 'revenue', currency = true, donut = false }) {
+function Distribution({ rows = [], field = 'revenue', currency = true, donut = false, maxItems = 6 }) {
   const positiveRows = rows.filter(row => Number(row[field]) > 0)
   if (!positiveRows.length) return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có dữ liệu trong kỳ" />
   const total = positiveRows.reduce((sum, row) => sum + Number(row[field]), 0)
-  const visible = positiveRows.slice(0, 6)
-  const remainder = positiveRows.slice(6).reduce((sum, row) => sum + Number(row[field]), 0)
+  const visible = positiveRows.slice(0, maxItems)
+  const remainder = positiveRows.slice(maxItems).reduce((sum, row) => sum + Number(row[field]), 0)
   const chartRows = remainder ? [...visible, { label: 'Khác', [field]: remainder }] : visible
   const gradient = chartRows.reduce((result, row, index) => {
     const end = result.offset + Number(row[field]) / total * 100
@@ -77,7 +78,7 @@ export default function ReportDashboard({ data, layout, onChoose }) {
   ]
   const average = Number(metrics.delivered) ? Number(metrics.revenue) / Number(metrics.delivered) : 0
   const channels = (data.channels || []).map(row => ({ ...row, label: ({ local_pos: 'POS', pancake: 'Pancake', huongchat_web: 'Hương Chất Web' })[row.label] || row.label }))
-  const statuses = (data.statuses || []).map(row => ({ ...row, label: [3, 16].includes(Number(row.label)) ? `Giao thành công (${row.label})` : `Trạng thái ${row.label}` }))
+  const statuses = (data.statuses || []).map(row => ({ ...row, label: getOrderStatus(row.label).label }))
   const productTable = <Table size="small" rowKey="label" columns={[{ title: 'Sản phẩm', dataIndex: 'label' }, { title: 'Số lượng', dataIndex: 'quantity', render: number }, { title: 'Số đơn', dataIndex: 'orders', render: number }]} dataSource={data.products || []} pagination={{ pageSize: 5 }} />
   const kpis = <div className="rv2-kpis">{[
     ['Tổng số đơn', number(metrics.orders)], ['Giao thành công', number(metrics.delivered)],
@@ -90,7 +91,7 @@ export default function ReportDashboard({ data, layout, onChoose }) {
     new: <Panel name="new" title="Khách mua mới / quay lại"><Distribution rows={data.buyer_segments} field="count" currency={false} donut /><small>{number(buyers.unlinked_delivered_orders)} đơn giao thành công chưa liên kết được hồ sơ.</small></Panel>,
     orders: <Panel name="orders" title="Đơn hàng theo ngày"><DailyChart rows={data.days} field="orders" currency={false} /></Panel>,
     funnel: <Panel name="funnel" title="Chuyển đổi khách hàng"><Missing>Cần liên kết cơ hội, tác nghiệp và đơn hàng.</Missing></Panel>,
-    status: <Panel name="status" title="Trạng thái đơn hàng"><Distribution rows={statuses} field="orders" currency={false} donut /></Panel>,
+    status: <Panel name="status" title="Trạng thái đơn hàng"><Distribution rows={statuses} field="orders" currency={false} donut maxItems={statuses.length} /></Panel>,
     interactions: <Panel name="interactions" title="Lượt chăm sóc hoàn tất theo ngày"><DailyChart rows={care.interaction_days} field="count" currency={false} /><small>Theo time_care và trạng thái đã chăm sóc.</small></Panel>,
     sales: <Panel name="sales" title="Doanh thu theo ngày"><DailyChart rows={data.days} /></Panel>,
     source: <Panel name="source" title="Doanh thu theo nguồn"><Distribution rows={data.sources} donut /></Panel>,
