@@ -54,3 +54,12 @@
 @media(max-width:650px) { .rv2-dashboard,.rv2-layout-business,.rv2-layout-ceo,.rv2-catalog { grid-template-columns: minmax(0,1fr); } .rv2-slot { grid-column: auto!important; grid-row: auto!important; } .rv2-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
 .rv2-full-catalog,.rv2-detail{display:grid;gap:16px}.rv2-full-catalog .rv2-catalog{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.rv2-detail h4{margin:0}.rv2-missing-cell{color:#8794a8;font-size:12px}.rv2-layout-detail .rv2-slot:only-child{grid-column:1/-1}.rv2-source-notes li{margin-bottom:10px;line-height:1.6}
+.rv2-report-actions { display: flex; align-items: flex-end; gap: 10px; max-width: 100%; }
+.rv2-report-actions > .ant-btn { height: 40px; flex-shrink: 0; }
+.rv2-report-picker { width: 425px; max-width: 100%; min-width: 0; }
+.rv2-report-picker .ant-select { width: 100%; height: 40px; }
+.rv2-report-picker label { margin-bottom: 8px; }
+@media (max-width: 650px) {
+  .rv2-report-actions { width: 100%; flex-wrap: wrap; }
+  .rv2-report-picker { flex: 1 1 220px; }
+}
